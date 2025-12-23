@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bizula Onboarding</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #E4FBFF;
+    height: 100vh;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #004a7c;
+    cursor: pointer;
+}
+
+.skip {
+    color: #0077B6;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.step-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.step-dots span {
+    width: 8px;
+    height: 8px;
+    background: #b7e6f5;
+    border-radius: 50%;
+}
+
+.step-dots .active {
+    width: 22px;
+    background: #0077b6;
+    border-radius: 20px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.35s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #002D62;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.sub {
+    text-align: center;
+    font-size: 14px;
+    color: #118AB2;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #ffffff;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(to right, #002D62, #0077B6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.option {
+    background: #d9f4ff;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.option.selected {
+    background: #0077B6;
+    color: white;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="nav-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="step-dots"></div>
+    <p onclick="skipToLogin()" class="skip">Skip</p>
+</header>
+
+<div class="container">
+
+    <!-- STEP 1: BUSINESS NAME -->
+    <section class="screen active">
+        <h1>What’s Your Business Name?</h1>
+        <p class="sub">We will use this to personalize your experience</p>
+
+        <input type="text" id="bizName" placeholder="Enter your Business Name">
+
+        <button class="primary-btn" onclick="nextStep()">Get Started</button>
+        <br><br><br><br>
+        <p>already have an account <a href="./login.html" style="text-decoration: none; color: darkblue;">login</a></p>
+    </section>
+
+    <!-- STEP 2: BUSINESS TYPE -->
+    <section class="screen">
+        <h1>What type of Business?</h1>
+        <p class="sub">Help us customize features for you</p>
+
+        <div class="option-list">
+            <div class="option">Retail & E-commerce</div>
+            <div class="option">Professional Service</div>
+            <div class="option">Restaurant & Food</div>
+            <div class="option">Consulting</div>
+            <div class="option">Other</div>
+        </div>
+
+        <button class="primary-btn" onclick="nextStep()">Continue</button>
+    </section>
+
+    <!-- STEP 3: TEAM SIZE -->
+    <section class="screen">
+        <h1>How big is your team?</h1>
+        <p class="sub">This helps us set up the right features</p>
+
+        <div class="option-list">
+            <div class="option">Just me</div>
+            <div class="option">2–10 people</div>
+            <div class="option">11–50 people</div>
+            <div class="option">50+ people</div>
+        </div>
+
+        <button class="primary-btn" onclick="nextStep()">Continue</button>
+    </section>
+
+    <!-- STEP 4: GOALS -->
+    <section class="screen">
+        <h1>What are your main goals?</h1>
+        <p class="sub">Select all that apply</p>
+
+        <div class="option-list multi">
+            <div class="option checkbox"><input type="checkbox"> Streamline Invoicing</div>
+            <div class="option checkbox"><input type="checkbox"> Managing Customers</div>
+            <div class="option checkbox"><input type="checkbox"> Track staff performance</div>
+            <div class="option checkbox"><input type="checkbox"> Business Analytics</div>
+            <div class="option checkbox"><input type="checkbox"> Scale my business</div>
+        </div>
+
+        <button class="primary-btn" onclick="goToLogin()">Continue</button>
+    </section>
+
+</div>
+
+<script>
+    let step = 0;
+
+const screens = document.querySelectorAll(".screen");
+const dotsContainer = document.querySelector(".step-dots");
+
+function renderDots() {
+    dotsContainer.innerHTML = "";
+    for (let i = 0; i < screens.length; i++) {
+        const dot = document.createElement("span");
+        if (i === step) dot.classList.add("active");
+        dotsContainer.appendChild(dot);
+    }
+}
+
+renderDots();
+
+function showScreen() {
+    screens.forEach(s => s.classList.remove("active"));
+    screens[step].classList.add("active");
+    renderDots();
+}
+
+function nextStep() {
+    if (step < screens.length - 1) {
+        step++;
+        showScreen();
+    }
+}
+
+function goBack() {
+    if (step > 0) {
+        step--;
+        showScreen();
+    }
+}
+
+function skipToLogin() {
+    window.location.href = "./registration.html";
+}
+
+function goToLogin() {
+    window.location.href = "registration.html";
+}
+
+// Option selection
+document.querySelectorAll(".option-list .option").forEach(option => {
+    option.addEventListener("click", () => {
+        const parent = option.parentElement;
+
+        if (!parent.classList.contains("multi")) {
+            parent.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+        }
+
+        option.classList.toggle("selected");
+    });
+});
+
+</script>
+</body>
+</html>

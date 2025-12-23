@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Bizula</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #E4FBFF 0%, #F0F9FF 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    form {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 
+            0 20px 40px rgba(0, 51, 102, 0.08),
+            0 4px 12px rgba(0, 0, 0, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        width: 100%;
+        max-width: 450px;
+        border: 1px solid rgba(176, 212, 227, 0.3);
+        backdrop-filter: blur(10px);
+        animation: formSlideIn 0.6s ease-out 0.2s both;
+    }
+    
+    @keyframes formSlideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    h2 {
+        text-align: center;
+        color: #003366;
+        margin-bottom: 30px;
+        font-size: 28px;
+        font-weight: 700;
+        background: linear-gradient(90deg, #003366, #0055AA);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #003366, #0055AA);
+        border-radius: 2px;
+    }
+    
+    label {
+        display: block;
+        margin-top: 20px;
+        font-weight: 500;
+        color: #003366;
+        font-size: 0.95em;
+        transform: translateY(0);
+    }
+    
+    label:first-of-type {
+        margin-top: 0;
+    }
+    
+    .input-group {
+        margin-bottom: 15px;
+    }
+    
+    select, 
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        border-radius: 10px;
+        border: 1.5px solid #B0D4E3;
+        font-size: 15px;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23003366' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 16px;
+    }
+    
+    select:focus,
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="tel"]:focus {
+        outline: none;
+        border-color: #003366;
+        box-shadow: 
+            0 0 0 3px rgba(0, 51, 102, 0.1),
+            inset 0 1px 4px rgba(0, 0, 0, 0.05);
+        transform: translateY(-1px);
+    }
+    
+    select:hover,
+    input[type="text"]:hover,
+    input[type="email"]:hover,
+    input[type="password"]:hover,
+    input[type="tel"]:hover {
+        border-color: #0055AA;
+    }
+    
+    .links {
+        text-align: center;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .remember-me {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .remember-me:hover {
+        background: rgba(176, 212, 227, 0.1);
+        transform: translateY(-1px);
+    }
+    
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #003366;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    input[type="checkbox"]:checked {
+        transform: scale(1.1);
+    }
+    
+    .remember-me span {
+        color: #003366;
+        font-weight: 500;
+        font-size: 0.95em;
+    }
+    
+    .links a {
+        color: #0055AA;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .links a::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, #003366, #0055AA);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+    }
+    
+    .links a:hover::before {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    
+    .links a:hover {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.05);
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+    
+    button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #003366 0%, #0055AA 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 30px;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 51, 102, 0.2);
+    }
+    
+    button::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    button:hover::after {
+        width: 300px;
+        height: 300px;
+    }
+    
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 51, 102, 0.25);
+    }
+    
+    button:active {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(0, 51, 102, 0.2);
+    }
+    
+    .password-container {
+        position: relative;
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #003366;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 5px;
+        width: auto;
+        box-shadow: none;
+        margin: 0;
+    }
+    
+    .toggle-password:hover {
+        background: none;
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .form-footer {
+        margin-top: 25px;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+    
+    .account-type-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+        padding: 8px 12px;
+        background: rgba(176, 212, 227, 0.1);
+        border-radius: 8px;
+        font-size: 0.85em;
+        color: #003366;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .account-type-info.show {
+        opacity: 1;
+        max-height: 100px;
+        margin-top: 10px;
+    }
+    
+    .account-type-info svg {
+        flex-shrink: 0;
+    }
+    
+    .login-hint {
+        font-size: 0.85em;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+        font-style: italic;
+    }
+    
+    @media (max-width: 480px) {
+        form {
+            padding: 30px 25px;
+        }
+        
+        h2 {
+            font-size: 24px;
+        }
+        
+        .links {
+            flex-direction: column;
+            gap: 12px;
+        }
+    }
+    
+    .shake {
+        animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    .success {
+        animation: success 0.5s ease-out;
+    }
+    
+    @keyframes success {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<form id="loginForm">
+    <h2>Login to Bizula</h2>
+
+    <div class="input-group">
+        <label for="accountType">Account Type *</label>
+        <select id="accountType" name="accountType" required>
+            <option value="">Select your account type</option>
+            <option value="merchant">Merchant</option>
+            <option value="agency">Agency / Skilled Worker</option>
+            <option value="whiteLabel">White Label Agency</option>
+            <option value="customer">Customer</option>
+        </select>
+        
+        <div class="account-type-info" id="merchantInfo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 22V12H15V22" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Merchant login requires Business Name and Email/Phone used during registration</span>
+        </div>
+        
+        <div class="account-type-info" id="agencyInfo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Agency login uses Agency Name and Email/Phone from registration</span>
+        </div>
+        
+        <div class="account-type-info" id="whiteLabelInfo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 15C15.866 15 19 11.866 19 8C19 4.13401 15.866 1 12 1C8.13401 1 5 4.13401 5 8C5 11.866 8.13401 15 12 15Z" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.21 13.89L7 23L12 20L17 23L15.79 13.88" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>White Label Agency login uses Business Name and Website/Email</span>
+        </div>
+        
+        <div class="account-type-info" id="customerInfo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Customer login uses Name and Email/Phone from registration</span>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label for="loginId" id="loginIdLabel">Email or Phone *</label>
+        <input type="text" id="loginId" name="loginId" required placeholder="Enter email or phone">
+        <div class="login-hint" id="loginHint">Enter the email or phone used during registration</div>
+    </div>
+
+    <div class="input-group">
+        <label for="password">Password *</label>
+        <div class="password-container">
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+            <button type="button" class="toggle-password" id="togglePassword">👁️</button>
+        </div>
+    </div>
+
+    <div class="links">
+        <label class="remember-me">
+            <input type="checkbox" id="remember" name="remember">
+            <span>Remember Me</span>
+        </label>
+        
+        <a href="forgot-password.html">Forgot Password?</a>
+        <a href="register.html">Don't have an account? Register</a>
+    </div>
+
+    <button type="submit" id="loginButton">Login</button>
+    
+    <div class="form-footer">
+        Secure login • Based on your registration type
+    </div>
+</form>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const loginButton = document.getElementById('loginButton');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const loginIdInput = document.getElementById('loginId');
+    const loginIdLabel = document.getElementById('loginIdLabel');
+    const loginHint = document.getElementById('loginHint');
+    const accountTypeSelect = document.getElementById('accountType');
+    const rememberCheckbox = document.getElementById('remember');
+    
+    const accountTypeInfos = {
+        merchant: document.getElementById('merchantInfo'),
+        agency: document.getElementById('agencyInfo'),
+        whiteLabel: document.getElementById('whiteLabelInfo'),
+        customer: document.getElementById('customerInfo')
+    };
+
+    // Update login field based on account type
+    accountTypeSelect.addEventListener('change', function() {
+        const accountType = this.value;
+        
+        // Hide all info panels first
+        Object.values(accountTypeInfos).forEach(info => {
+            info.classList.remove('show');
+        });
+        
+        // Show the relevant info panel
+        if (accountType && accountTypeInfos[accountType]) {
+            accountTypeInfos[accountType].classList.add('show');
+        }
+        
+        // Update label and placeholder based on account type
+        switch(accountType) {
+            case 'merchant':
+                loginIdLabel.textContent = 'Business Email or Phone *';
+                loginIdInput.placeholder = 'Enter business email or phone';
+                loginHint.textContent = 'Use the email or phone associated with your merchant account';
+                break;
+            case 'agency':
+                loginIdLabel.textContent = 'Agency Email or Phone *';
+                loginIdInput.placeholder = 'Enter agency email or phone';
+                loginHint.textContent = 'Use the email or phone used for your agency registration';
+                break;
+            case 'whiteLabel':
+                loginIdLabel.textContent = 'Business Email or Website *';
+                loginIdInput.placeholder = 'Enter business email or website URL';
+                loginHint.textContent = 'Use the email or website URL from white label registration';
+                break;
+            case 'customer':
+                loginIdLabel.textContent = 'Email or Phone *';
+                loginIdInput.placeholder = 'Enter your email or phone';
+                loginHint.textContent = 'Use the email or phone from your customer registration';
+                break;
+            default:
+                loginIdLabel.textContent = 'Email or Phone *';
+                loginIdInput.placeholder = 'Enter email or phone';
+                loginHint.textContent = 'Enter the email or phone used during registration';
+        }
+        
+        // Clear any previous validation errors
+        loginIdInput.classList.remove('shake');
+    });
+
+    // Load saved credentials if "Remember Me" was checked
+    window.addEventListener('load', () => {
+        const savedAccountType = localStorage.getItem('bizula_accountType');
+        const savedLoginId = localStorage.getItem('bizula_loginId');
+        const savedPassword = localStorage.getItem('bizula_password');
+        
+        if (savedAccountType && savedLoginId && savedPassword) {
+            accountTypeSelect.value = savedAccountType;
+            
+            // Trigger change event to update labels
+            accountTypeSelect.dispatchEvent(new Event('change'));
+            
+            loginIdInput.value = savedLoginId;
+            passwordInput.value = atob(savedPassword); // Decode base64 password
+            rememberCheckbox.checked = true;
+        }
+    });
+
+    // Toggle password visibility
+    togglePassword.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        togglePassword.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+    });
+
+    // Add focus animations
+    const inputs = [loginIdInput, passwordInput, accountTypeSelect];
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.style.transform = 'translateY(-1px)';
+            this.parentElement.style.transform = 'translateY(-2px)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.style.transform = 'translateY(0)';
+            this.parentElement.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Form submission with enhanced validation
+    loginForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const accountType = accountTypeSelect.value;
+        const loginId = loginIdInput.value.trim();
+        const password = passwordInput.value;
+        const remember = rememberCheckbox.checked;
+
+        // Basic validation
+        if (!accountType) {
+            accountTypeSelect.classList.add('shake');
+            setTimeout(() => accountTypeSelect.classList.remove('shake'), 500);
+            showMessage('Please select your account type', 'error');
+            return;
+        }
+
+        if (!loginId || !password) {
+            if (!loginId) {
+                loginIdInput.classList.add('shake');
+                setTimeout(() => loginIdInput.classList.remove('shake'), 500);
+            }
+            if (!password) {
+                passwordInput.classList.add('shake');
+                setTimeout(() => passwordInput.classList.remove('shake'), 500);
+            }
+            
+            showMessage('Please enter both login ID and password', 'error');
+            return;
+        }
+
+        // Account type specific validation
+        let isValid = true;
+        let errorMessage = '';
+        
+        if (accountType === 'whiteLabel') {
+            // For white label, check if it's a valid URL or email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const urlRegex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
+            
+            if (!emailRegex.test(loginId) && !urlRegex.test(loginId)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email or website URL for White Label Agency';
+                loginIdInput.classList.add('shake');
+            }
+        } else {
+            // For other types, check if it's email or phone
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^[\+]?[1-9][\d\s\-\(\)\.]{8,}$/;
+            
+            if (!emailRegex.test(loginId) && !phoneRegex.test(loginId)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email or phone number';
+                loginIdInput.classList.add('shake');
+            }
+        }
+
+        if (!isValid) {
+            setTimeout(() => loginIdInput.classList.remove('shake'), 500);
+            showMessage(errorMessage, 'error');
+            return;
+        }
+
+        // Password length validation
+        if (password.length < 6) {
+            passwordInput.classList.add('shake');
+            setTimeout(() => passwordInput.classList.remove('shake'), 500);
+            showMessage('Password must be at least 6 characters', 'error');
+            return;
+        }
+
+        // Save credentials if "Remember Me" is checked
+        if (remember) {
+            localStorage.setItem('bizula_accountType', accountType);
+            localStorage.setItem('bizula_loginId', loginId);
+            localStorage.setItem('bizula_password', btoa(password)); // Encode password
+        } else {
+            localStorage.removeItem('bizula_accountType');
+            localStorage.removeItem('bizula_loginId');
+            localStorage.removeItem('bizula_password');
+        }
+
+        // Show loading state
+        const originalText = loginButton.textContent;
+        loginButton.textContent = 'Logging in...';
+        loginButton.disabled = true;
+        loginButton.style.opacity = '0.8';
+
+        // Simulate API call with delay
+        setTimeout(() => {
+            // In a real app, this would be an API call to your backend
+            console.log('Login attempt:', { 
+                accountType, 
+                loginId, 
+                password: '***' 
+            });
+            
+            // Success animation
+            loginButton.classList.add('success');
+            setTimeout(() => loginButton.classList.remove('success'), 500);
+            
+            // Show success message with account type
+            const accountTypeNames = {
+                merchant: 'Merchant',
+                agency: 'Agency',
+                whiteLabel: 'White Label Agency',
+                customer: 'Customer'
+            };
+            
+            const displayName = loginId.includes('@') ? loginId.split('@')[0] : loginId;
+            showMessage(`Welcome back, ${displayName}! (${accountTypeNames[accountType]})`, 'success');
+            
+            // Reset button state
+            setTimeout(() => {
+                loginButton.textContent = originalText;
+                loginButton.disabled = false;
+                loginButton.style.opacity = '1';
+                
+                // In a real app, you would redirect to appropriate dashboard
+                // switch(accountType) {
+                //     case 'merchant':
+                //         window.location.href = 'merchant-dashboard.html';
+                //         break;
+                //     case 'agency':
+                //         window.location.href = 'agency-dashboard.html';
+                //         break;
+                //     case 'whiteLabel':
+                //         window.location.href = 'white-label-dashboard.html';
+                //         break;
+                //     case 'customer':
+                //         window.location.href = 'customer-dashboard.html';
+                //         break;
+                // }
+            }, 1500);
+        }, 1500);
+    });
+
+    // Function to show messages
+    function showMessage(message, type) {
+        // Remove existing message
+        const existingMessage = document.querySelector('.message');
+        if (existingMessage) existingMessage.remove();
+
+        // Create message element
+        const messageEl = document.createElement('div');
+        messageEl.className = `message ${type}`;
+        messageEl.textContent = message;
+        messageEl.style.cssText = `
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            animation: fadeIn 0.3s ease-out;
+            background: ${type === 'success' ? 'rgba(0, 128, 0, 0.1)' : 'rgba(255, 0, 0, 0.1)'};
+            color: ${type === 'success' ? '#006400' : '#8B0000'};
+            border: 1px solid ${type === 'success' ? 'rgba(0, 128, 0, 0.2)' : 'rgba(255, 0, 0, 0.2)'};
+        `;
+
+        // Insert message
+        loginButton.parentElement.insertBefore(messageEl, loginButton);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            messageEl.style.opacity = '0';
+            messageEl.style.transform = 'translateY(-10px)';
+            setTimeout(() => messageEl.remove(), 300);
+        }, 5000);
+    }
+
+    // Enter key to submit
+    loginForm.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            loginButton.click();
+        }
+    });
+</script>
+
+</body>
+</html>

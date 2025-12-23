@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bizula Onboarding</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        background-color: #E4FBFF;
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 22px;
+        color: #0E4C92;
+        font-weight: 600;
+    }
+
+    header p {
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    /* CONTAINER */
+    .carousel-container {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pages {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 100%;            /* start off-screen */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 25px;
+        transition: all .55s ease;
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    .pages.active {
+        left: 0;
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .pages.exit-left {
+        left: -100%;
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    .onboarding-img {
+        width: 78%;
+        border-radius: 16px;
+        margin-top: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #002D62;
+        margin-bottom: 5px;
+    }
+
+    p {
+        color: #118AB2;
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    h5 {
+        width: 82%;
+        font-size: 14px;
+        font-weight: 400;
+        color: #4A4A4A;
+        line-height: 1.5;
+    }
+
+    /* FOOTER */
+    .the-pageFooter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 22px;
+    }
+
+    .carosel-dots {
+        display: flex;
+        gap: 7px;
+    }
+
+    .carosel-dots span {
+        width: 8px;
+        height: 8px;
+        background: #b7e6f5;
+        border-radius: 50%;
+        transition: .3s;
+    }
+
+    .carosel-dots span.active {
+        background: #0077b6;
+        width: 22px;
+        border-radius: 10px;
+    }
+
+    button {
+        padding: 10px 22px;
+        border: none;
+        border-radius: 10px;
+        background: #006CBE;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    button:hover {
+        background: #005a9e;
+    }
+
+    .nav-btn {
+        background: transparent;
+        color: #006CBE;
+        font-size: 20px;
+    }
+</style>
+</head>
+
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h4>BIZULA</h4>
+    <p onclick="skip()">Skip</p>
+</header>
+
+<!-- CAROUSEL -->
+<div class="carousel-container">
+    <div class="pages active">
+        <img src="./images/onboarding1.jpg" class="onboarding-img">
+        <h2>Manage Everything</h2>
+        <p>Your Business, Simplified</p>
+        <h5>Control invoices, staff, customers, and payments from one powerful mobile platform</h5>
+    </div>
+
+    <div class="pages">
+        <img src="./images/onboarding2.jpg" class="onboarding-img">
+        <h2>Automate Workflows</h2>
+        <p>Smart Business Operations</p>
+        <h5>Let AI handle routine tasks while you focus on growing your business</h5>
+    </div>
+
+    <div class="pages">
+        <img src="./images/onboarding3.jpg" class="onboarding-img">
+        <h2>Grow Faster</h2>
+        <p>Data-Driven Insights</p>
+        <h5>Make informed decisions with real-time analytics and business intelligence</h5>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="the-pageFooter">
+    <button class="nav-btn" onclick="back()">
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div class="carosel-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <button id="nextBtn" onclick="next()">Next</button>
+</div>
+
+
+<script>
+let index = 0;
+const pages = document.querySelectorAll('.pages');
+const dots = document.querySelectorAll('.carosel-dots span');
+const nextBtn = document.getElementById('nextBtn');
+
+function updateUI() {
+    pages.forEach((page, i) => {
+        page.classList.remove("active", "exit-left");
+
+        if (i === index) {
+            page.classList.add("active");
+        }
+    });
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+    });
+
+    nextBtn.innerText = (index === pages.length - 1) ? "Get Started" : "Next";
+}
+
+function next() {
+    if (index < pages.length - 1) {
+        pages[index].classList.add("exit-left");
+        index++;
+        updateUI();
+    } else {
+        // Redirect to registration page
+        window.location.href = "register.html"; 
+    }
+}
+function back() {
+    if (index > 0) {
+        index--;
+        updateUI();
+    }
+}
+
+function skip() {
+    index = pages.length - 1;
+    updateUI();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Bizula</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #E4FBFF 0%, #F0F9FF 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    form {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 
+            0 20px 40px rgba(0, 51, 102, 0.08),
+            0 4px 12px rgba(0, 0, 0, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        width: 100%;
+        max-width: 520px;
+        border: 1px solid rgba(176, 212, 227, 0.3);
+        backdrop-filter: blur(10px);
+        animation: formSlideIn 0.6s ease-out 0.2s both;
+    }
+    
+    @keyframes formSlideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    fieldset {
+        margin-bottom: 25px;
+        border: 1.5px solid #B0D4E3;
+        border-radius: 12px;
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.5);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    fieldset::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: #003366;
+        transform: scaleY(0);
+        transition: transform 0.4s ease;
+    }
+    
+    fieldset:hover::before {
+        transform: scaleY(1);
+    }
+    
+    fieldset:hover {
+        border-color: #003366;
+        box-shadow: 0 5px 15px rgba(0, 51, 102, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    legend {
+        font-weight: 700;
+        color: #003366;
+        font-size: 1.1em;
+        padding: 0 15px;
+        background: linear-gradient(90deg, #003366, #0055AA);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    label {
+        display: block;
+        margin-top: 18px;
+        font-weight: 500;
+        color: #003366;
+        font-size: 0.95em;
+        transform: translateY(0);
+    }
+    
+    label:first-of-type {
+        margin-top: 0;
+    }
+    
+    input, textarea, select {
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        border-radius: 10px;
+        border: 1.5px solid #B0D4E3;
+        font-size: 15px;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: #003366;
+        box-shadow: 
+            0 0 0 3px rgba(0, 51, 102, 0.1),
+            inset 0 1px 4px rgba(0, 0, 0, 0.05);
+        transform: translateY(-1px);
+    }
+    
+    input:hover, textarea:hover, select:hover {
+        border-color: #0055AA;
+    }
+    
+    textarea { 
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .regType-section { 
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        margin-top: 0;
+        transition: all 0.5s ease;
+        transform: translateY(-10px);
+    }
+    
+    .regType-section.active {
+        opacity: 1;
+        max-height: 2000px;
+        margin-top: 20px;
+        transform: translateY(0);
+        animation: sectionAppear 0.6s ease-out;
+    }
+    
+    @keyframes sectionAppear {
+        from { 
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .regType-selection {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 10px;
+    }
+    
+    .regType-selection label {
+        display: flex;
+        align-items: center;
+        padding: 14px;
+        background: rgba(176, 212, 227, 0.1);
+        border-radius: 10px;
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        margin-top: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .regType-selection label:hover {
+        background: rgba(176, 212, 227, 0.2);
+        border-color: #B0D4E3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .regType-selection input[type="radio"] {
+        margin: 0 10px 0 0;
+        width: 18px;
+        height: 18px;
+        accent-color: #003366;
+    }
+    
+    .regType-selection input[type="radio"]:checked + span {
+        font-weight: 600;
+        color: #003366;
+    }
+    
+    .regType-selection label:has(input:checked) {
+        background: rgba(0, 51, 102, 0.08);
+        border-color: #003366;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+    }
+    
+    button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #003366 0%, #0055AA 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 25px;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 51, 102, 0.2);
+    }
+    
+    button::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    button:hover::after {
+        width: 300px;
+        height: 300px;
+    }
+    
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 51, 102, 0.25);
+    }
+    
+    button:active {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(0, 51, 102, 0.2);
+    }
+    
+    a {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #0055AA;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 10px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    a:hover {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.05);
+        text-decoration: underline;
+    }
+    
+    input[type="file"] {
+        padding: 12px;
+        border: 2px dashed #B0D4E3;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+    }
+    
+    input[type="file"]:hover {
+        border-color: #0055AA;
+        background: rgba(0, 85, 170, 0.05);
+    }
+    
+    input[type="file"]::file-selector-button {
+        background: #003366;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        margin-right: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    input[type="file"]::file-selector-button:hover {
+        background: #0055AA;
+    }
+    
+    @media (max-width: 600px) {
+        form {
+            padding: 25px;
+            max-width: 100%;
+        }
+        
+        .regType-selection {
+            grid-template-columns: 1fr;
+        }
+        
+        fieldset {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<form id="registrationForm">
+    <!-- General Inputs -->
+    <fieldset>
+        <legend>General Inputs</legend>
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" name="fullName" required>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone (WhatsApp linked) *</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="password">Password *</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="country">Country *</label>
+        <input type="text" id="country" name="country" required>
+
+        <label for="region">Region *</label>
+        <input type="text" id="region" name="region" required>
+    </fieldset>
+
+    <!-- Registration Type -->
+    <fieldset>
+        <legend>Select Registration Type *</legend>
+        <div class="regType-selection">
+            <label>
+                <input type="radio" name="regType" value="merchant" required>
+                <span>Merchant</span>
+            </label>
+            <label>
+                <input type="radio" name="regType" value="agency">
+                <span>Agency / Skilled Worker</span>
+            </label>
+            <label>
+                <input type="radio" name="regType" value="whiteLabel">
+                <span>White Label Agency</span>
+            </label>
+            <label>
+                <input type="radio" name="regType" value="customer">
+                <span>Customer</span>
+            </label>
+        </div>
+    </fieldset>
+
+    <!-- Merchant Section -->
+    <div class="regType-section" id="merchantSection">
+        <label for="businessName">Business Name *</label>
+        <input type="text" id="businessName" name="businessName">
+
+        <label for="category">Category *</label>
+        <input type="text" id="category" name="category">
+
+        <label for="address">Address *</label>
+        <input type="text" id="address" name="address">
+
+        <label for="logo">Logo Upload *</label>
+        <input type="file" id="logo" name="logo" accept="image/*">
+
+        <label for="website">Website/Number *</label>
+        <input type="url" id="website" name="website">
+
+        <label for="tagline">Tagline *</label>
+        <input type="text" id="tagline" name="tagline">
+
+        <label for="description">Description *</label>
+        <textarea id="description" name="description"></textarea>
+    </div>
+
+    <!-- Agency Section -->
+    <div class="regType-section" id="agencySection">
+        <label for="agencyName">Agency Name *</label>
+        <input type="text" id="agencyName" name="agencyName">
+
+        <label for="skills">Skills / Services *</label>
+        <input type="text" id="skills" name="skills">
+
+        <label for="portfolio">Portfolio Link *</label>
+        <input type="url" id="portfolio" name="portfolio">
+
+        <label for="serviceLocation">Service Location *</label>
+        <input type="text" id="serviceLocation" name="serviceLocation">
+    </div>
+
+    <!-- White Label Section -->
+    <div class="regType-section" id="whiteLabelSection">
+        <label for="wlaBusinessName">Business Name *</label>
+        <input type="text" id="wlaBusinessName" name="wlaBusinessName">
+
+        <label for="wlaWebsite">Website *</label>
+        <input type="url" id="wlaWebsite" name="wlaWebsite">
+
+        <label for="contactReason">Contact Reason *</label>
+        <input type="text" id="contactReason" name="contactReason">
+    </div>
+
+    <!-- Customer Section -->
+    <div class="regType-section" id="customerSection">
+        <label for="customerName">Name *</label>
+        <input type="text" id="customerName" name="customerName">
+
+        <label for="customerEmail">Email *</label>
+        <input type="email" id="customerEmail" name="customerEmail">
+
+        <label for="customerPhone">Phone *</label>
+        <input type="tel" id="customerPhone" name="customerPhone">
+    </div>
+
+    <button type="submit">Submit Registration</button>
+    <a href="login.html">Already have an account? Login</a>
+</form>
+
+<script>
+    const form = document.getElementById('registrationForm');
+    const regRadios = document.querySelectorAll('input[name="regType"]');
+    const sections = {
+        merchant: document.getElementById('merchantSection'),
+        agency: document.getElementById('agencySection'),
+        whiteLabel: document.getElementById('whiteLabelSection'),
+        customer: document.getElementById('customerSection')
+    };
+
+    // Show/hide sections based on selection
+    regRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+            Object.keys(sections).forEach(key => {
+                const section = sections[key];
+                
+                if (radio.value === key) {
+                    section.classList.add('active');
+                    // Set required for visible section
+                    const inputs = section.querySelectorAll('input, textarea');
+                    inputs.forEach(input => input.required = true);
+                } else {
+                    section.classList.remove('active');
+                    // Remove required from hidden sections
+                    const inputs = section.querySelectorAll('input, textarea');
+                    inputs.forEach(input => {
+                        input.required = false;
+                        input.value = ''; // Clear values when hidden
+                    });
+                }
+            });
+            
+            // Smooth scroll to the active section
+            const activeSection = sections[radio.value];
+            if (activeSection) {
+                setTimeout(() => {
+                    activeSection.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'nearest' 
+                    });
+                }, 300);
+            }
+        });
+    });
+
+    // Form validation and submission
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const selected = document.querySelector('input[name="regType"]:checked');
+        
+        if (!selected) {
+            alert('Please select a registration type.');
+            return;
+        }
+        
+        // Add loading animation to button
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Processing...';
+        submitBtn.style.opacity = '0.8';
+        
+        // Simulate API call
+        setTimeout(() => {
+            alert('Form submitted successfully!');
+            submitBtn.textContent = originalText;
+            submitBtn.style.opacity = '1';
+            form.reset();
+            
+            // Hide all sections
+            Object.values(sections).forEach(section => {
+                section.classList.remove('active');
+            });
+        }, 1500);
+    });
+
+    // Add focus animations to inputs
+    const inputs = form.querySelectorAll('input, textarea, select');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateY(-2px)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+
+</body>
+</html>
